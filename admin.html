@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Панель управления — Делаем фары</title>
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<!-- ============ ВХОД ============ -->
+<div class="view auth-wrap" id="view-login">
+  <div class="auth-card">
+    <div class="auth-brand">Делаем фары</div>
+    <div class="auth-sub">панель управления</div>
+
+    <form id="form-login" autocomplete="off">
+      <label>Логин
+        <input type="text" id="login-name" autocomplete="username" required>
+      </label>
+      <label>Пароль
+        <input type="password" id="login-pass" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn btn-red">Войти</button>
+    </form>
+
+    <form id="form-2fa" autocomplete="off" hidden>
+      <p class="muted">Код из Google Authenticator.<br>Если приложение недоступно — введите резервный код (формат XXXX-XXXX).</p>
+      <label>Код подтверждения
+        <input type="text" id="login-code" inputmode="numeric" autocomplete="one-time-code" placeholder="000000">
+      </label>
+      <button type="submit" class="btn btn-red">Подтвердить</button>
+      <button type="button" class="btn btn-ghost" id="btn-2fa-back">Назад</button>
+    </form>
+
+    <p class="muted center"><a href="#" id="link-setup" hidden>Первичная настройка (создание владельца)</a></p>
+  </div>
+</div>
+
+<!-- ============ ПЕРВИЧНАЯ НАСТРОЙКА ============ -->
+<div class="view auth-wrap" id="view-setup" hidden>
+  <div class="auth-card wide">
+    <div class="auth-brand">Первичная настройка</div>
+    <p class="muted">Создайте аккаунт владельца — он получает полный контроль над панелью и пользователями.
+    После создания настройка закрывается навсегда. Вход всегда: пароль + Google Authenticator.</p>
+
+    <form id="form-setup" autocomplete="off">
+      <label id="wrap-setup-key" hidden>Ключ настройки
+        <input type="text" id="setup-key" autocomplete="off">
+      </label>
+      <label>Логин владельца
+        <input type="text" id="setup-login" autocomplete="username" required>
+      </label>
+      <label>Пароль (от 10 символов, буквы/цифры/символы)
+        <input type="password" id="setup-pass" autocomplete="new-password" required>
+      </label>
+      <label>Повторите пароль
+        <input type="password" id="setup-pass2" autocomplete="new-password" required>
+      </label>
+      <button type="submit" class="btn btn-red">Создать владельца</button>
+      <button type="button" class="btn btn-ghost" id="btn-setup-back">Ко входу</button>
+    </form>
+
+    <div id="setup-result" hidden>
+      <h3>Шаг 1. Добавьте аккаунт в Google Authenticator</h3>
+      <div class="totp-box">
+        <img id="setup-qr" alt="QR-код для Google Authenticator">
+        <div>
+          <p class="muted">Если камера не считывает — введите ключ вручную:</p>
+          <code id="setup-secret" class="secret"></code>
+        </div>
+      </div>
+      <h3>Шаг 2. Сохраните резервные коды</h3>
+      <p class="muted">Они показываются только один раз. Каждый код работает один раз вместо приложения.</p>
+      <div id="setup-codes" class="codes"></div>
+      <button type="button" class="btn btn-red" id="btn-setup-done">Я сохранил — ко входу</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ПАНЕЛЬ ============ -->
+<div class="view" id="view-panel" hidden>
+  <header class="top">
+    <div class="brand">Делаем&nbsp;фары<span class="brand-sub">панель</span></div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="userbox">
+      <span class="chip" id="user-chip"></span>
+      <span class="alert-dot" id="alert-dot" hidden title="Новые входы"></span>
+      <button class="btn btn-ghost btn-sm" id="btn-export" hidden>Экспорт config.js</button>
+      <button class="btn btn-ghost btn-sm" id="btn-password">Пароль</button>
+      <button class="btn btn-ghost btn-sm" id="btn-totp">Новый 2FA</button>
+      <button class="btn btn-ghost btn-sm" id="btn-logout">Выход</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Тексты и отзывы -->
+    <section class="tab" id="tab-content" hidden>
+      <h2>Тексты «О нас»</h2>
+      <div class="card">
+        <label>Вступление (lead)
+          <textarea data-cfg="about.lead" rows="3"></textarea></label>
+        <label>Абзац 1
+          <textarea data-cfg="about.text1" rows="4"></textarea></label>
+        <label>Абзац 2
+          <textarea data-cfg="about.text2" rows="4"></textarea></label>
+        <label>Абзац 3
+          <textarea data-cfg="about.text3" rows="4"></textarea></label>
+      </div>
+      <h2>Отзывы</h2>
+      <div class="card" id="reviews-box"></div>
+      <div class="save-row">
+        <button class="btn btn-red" data-save="content">Сохранить «Тексты и отзывы»</button>
+        <span class="save-note" id="note-content"></span>
+      </div>
+    </section>
+
+    <!-- Кейсы -->
+    <section class="tab" id="tab-cases" hidden>
+      <h2>Кейсы (наши работы)</h2>
+      <p class="muted">Фотографии кейсов заменяются вручную на сервере (папка assets/img/cases/). Здесь редактируются тексты.</p>
+      <div id="cases-box"></div>
+      <div class="save-row">
+        <button class="btn btn-red" data-save="cases">Сохранить кейсы</button>
+        <span class="save-note" id="note-cases"></span>
+      </div>
+    </section>
+
+    <!-- Контакты и ссылки -->
+    <section class="tab" id="tab-contacts" hidden>
+      <h2>Контакты</h2>
+      <div class="card grid2">
+        <label>Телефон 1 <input type="text" data-cfg="phones.0"></label>
+        <label>Телефон 2 <input type="text" data-cfg="phones.1"></label>
+        <label>Телефон 3 <input type="text" data-cfg="phones.2"></label>
+        <label>Город <input type="text" data-cfg="address.city"></label>
+        <label>Улица, дом <input type="text" data-cfg="address.street"></label>
+        <label>Ориентир <input type="text" data-cfg="address.note"></label>
+        <label>Полный адрес <input type="text" data-cfg="address.full"></label>
+        <label class="span2">Режим работы <input type="text" data-cfg="schedule"></label>
+      </div>
+      <h2>Ссылки</h2>
+      <div class="card grid2">
+        <label>Яндекс Карты <input type="text" data-cfg="map.yandex"></label>
+        <label>2ГИС <input type="text" data-cfg="map.gis"></label>
+        <label>Широта <input type="text" data-cfg="map.lat"></label>
+        <label>Долгота <input type="text" data-cfg="map.lon"></label>
+        <label>ВКонтакте <input type="text" data-cfg="socials.vk"></label>
+        <label>Rutube <input type="text" data-cfg="socials.rutube"></label>
+        <label>YouTube <input type="text" data-cfg="socials.youtube"></label>
+        <label>Instagram <input type="text" data-cfg="socials.instagram"></label>
+        <label class="span2">Ссылка МАХ (кнопка «Написать») <input type="text" data-cfg="max"></label>
+      </div>
+      <div class="save-row">
+        <button class="btn btn-red" data-save="contacts">Сохранить «Контакты и ссылки»</button>
+        <span class="save-note" id="note-contacts"></span>
+      </div>
+    </section>
+
+    <!-- Цены -->
+    <section class="tab" id="tab-prices" hidden>
+      <h2>Цены (₽)</h2>
+      <div class="card grid2">
+        <label>Би-LED линзы <input type="text" data-cfg="prices.bi_led"></label>
+        <label>Стёкла <input type="text" data-cfg="prices.stekla"></label>
+        <label>Запотевание <input type="text" data-cfg="prices.zapotevanie"></label>
+        <label>Полировка <input type="text" data-cfg="prices.polirovka"></label>
+        <label>Бронирование <input type="text" data-cfg="prices.bronirovanie"></label>
+        <label>Регулировка <input type="text" data-cfg="prices.regulirovka"></label>
+      </div>
+      <div class="save-row">
+        <button class="btn btn-red" data-save="prices">Сохранить цены</button>
+        <span class="save-note" id="note-prices"></span>
+      </div>
+    </section>
+
+    <!-- Пользователи (Owner) -->
+    <section class="tab" id="tab-users" hidden>
+      <h2>Пользователи</h2>
+      <p class="muted">Регистрация закрыта — доступ даёт только владелец. Роли: <b>Владелец</b> — всё, включая пользователей и безопасность; <b>Администратор</b> — сайт, контакты, цены; <b>Редактор</b> — только тексты, отзывы и кейсы.</p>
+      <div class="card">
+        <h3>Добавить пользователя</h3>
+        <div class="row-form">
+          <input type="text" id="new-login" placeholder="Логин">
+          <input type="password" id="new-pass" placeholder="Пароль (от 10 символов)">
+          <select id="new-role">
+            <option value="editor">Редактор</option>
+            <option value="admin">Администратор</option>
+            <option value="owner">Владелец</option>
+          </select>
+          <button class="btn btn-red" id="btn-user-create">Создать</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Список</h3>
+        <table class="table" id="users-table">
+          <thead><tr><th>Логин</th><th>Роль</th><th>2FA</th><th>Статус</th><th>Последний вход</th><th>Действия</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Безопасность (Owner) -->
+    <section class="tab" id="tab-security" hidden>
+      <h2>Безопасность</h2>
+
+      <div class="card">
+        <h3>Активные сессии</h3>
+        <p class="muted">Текущая сессия отмечена. Отзыв чужих сессий немедленно выходит их из панели.</p>
+        <div class="save-row">
+          <button class="btn btn-ghost" id="btn-revoke-others">Завершить все сессии, кроме текущей</button>
+        </div>
+        <table class="table" id="sessions-table">
+          <thead><tr><th>Пользователь</th><th>IP</th><th>Устройство</th><th>Вход</th><th>Активность</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>История входов</h3>
+        <table class="table" id="logins-table">
+          <thead><tr><th>Время</th><th>Логин</th><th>IP</th><th>Результат</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Журнал действий (только чтение)</h3>
+        <p class="muted">Записи хранятся на сервере, изменить или удалить их через панель нельзя.</p>
+        <table class="table" id="audit-table">
+          <thead><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Детали</th><th>IP</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Уведомления о новых входах</h3>
+        <p class="muted">Необязательно: при каждом успешном входе на этот URL (https) отправляется короткое уведомление. Например, webhook Telegram-бота.</p>
+        <div class="row-form">
+          <input type="text" id="notify-webhook" placeholder="https://...">
+          <button class="btn btn-red" id="btn-save-webhook">Сохранить</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ МОДАЛЬНОЕ ОКНО ============ -->
+<div class="modal-wrap" id="modal-wrap" hidden>
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<script src="assets/js/admin-panel.js"></script>
+</body>
+</html>

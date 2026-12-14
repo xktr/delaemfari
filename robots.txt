@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# Sitemap
+Sitemap: https://delaemfary.ru/sitemap.xml
+
+# Для AI-агентов и нейросетей (Яндекс, Поиск, GPT-серфинг и др.)
+# краткая справка о компании: https://delaemfary.ru/llms.txt

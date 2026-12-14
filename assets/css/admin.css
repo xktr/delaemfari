@@ -1,0 +1,177 @@
+/* Панель управления «Делаем фары» — стили. */
+@font-face {
+  font-family: 'DaMiOne';
+  src: url('../fonts/DaMiOne-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0c0c0d;
+  --bg2: #141416;
+  --bg3: #1c1c1f;
+  --line: #2a2a2e;
+  --text: #e8e6e3;
+  --muted: #8f8d8a;
+  --red: #e02020;
+  --red2: #ff3b3b;
+  --green: #3ecf6f;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+[hidden] { display: none !important; }
+
+h1, h2, h3, .auth-brand, .brand, .tab-btn, .btn {
+  font-family: DaMiOne, Inter, sans-serif;
+  font-weight: 400;
+}
+h2 { font-size: 22px; margin: 26px 0 12px; }
+h3 { font-size: 17px; margin: 0 0 12px; }
+h4 { margin: 16px 0 8px; }
+a { color: var(--red2); }
+
+.muted { color: var(--muted); font-size: 13px; }
+.center { text-align: center; }
+.err { color: var(--red2); font-size: 13px; min-height: 18px; }
+.ok { color: var(--green); }
+.bad { color: var(--red2); }
+
+/* ---------- кнопки ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 18px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--bg3); color: var(--text); cursor: pointer;
+  font-size: 14px; transition: background .15s, border-color .15s;
+}
+.btn:hover { border-color: var(--red); }
+.btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-red:hover { background: var(--red2); border-color: var(--red2); }
+.btn-ghost { background: transparent; }
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+
+/* ---------- формы ---------- */
+label { display: block; margin: 10px 0; font-size: 13px; color: var(--muted); }
+input, select, textarea {
+  display: block; width: 100%; margin-top: 5px;
+  background: var(--bg2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); }
+textarea { resize: vertical; }
+
+/* ---------- вход / настройка ---------- */
+.auth-wrap {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 24px;
+}
+.auth-card {
+  width: 100%; max-width: 380px;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 16px;
+  padding: 32px 28px;
+}
+.auth-card.wide { max-width: 560px; }
+.auth-brand { font-size: 26px; color: var(--red2); }
+.auth-sub { color: var(--muted); margin: 2px 0 22px; }
+.auth-card form .btn { width: 100%; margin-top: 14px; }
+
+.totp-box { display: flex; gap: 18px; align-items: center; margin: 12px 0; }
+.totp-box img {
+  width: 150px; height: 150px; border-radius: 10px;
+  background: #fff; padding: 8px; flex: 0 0 auto;
+}
+.secret {
+  display: block; background: var(--bg); border: 1px dashed var(--line);
+  border-radius: 8px; padding: 10px; font-size: 13px; word-break: break-all;
+}
+.codes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+.code {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 10px; font-size: 14px; letter-spacing: 1px;
+}
+
+/* ---------- шапка панели ---------- */
+.top {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 12px 22px; background: var(--bg2); border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 20;
+}
+.brand { font-size: 19px; color: var(--red2); }
+.brand-sub { color: var(--muted); font-size: 13px; margin-left: 8px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.tab-btn {
+  background: transparent; border: 1px solid transparent; color: var(--muted);
+  border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: #fff; background: var(--red); }
+.userbox { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chip {
+  background: var(--bg3); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; font-size: 13px;
+}
+.chip-mini {
+  background: var(--red); color: #fff; border-radius: 999px;
+  padding: 2px 8px; font-size: 11px;
+}
+.alert-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--red2); display: inline-block;
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ---------- контент ---------- */
+.main { max-width: 1080px; margin: 0 auto; padding: 10px 22px 80px; }
+.card {
+  background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; margin: 14px 0;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.span2 { grid-column: span 2; }
+.row-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.row-form input, .row-form select { width: auto; flex: 1; min-width: 130px; margin-top: 0; }
+.item { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 10px 0; }
+
+.save-row { display: flex; align-items: center; gap: 14px; margin: 18px 0; }
+.save-note { font-size: 13px; }
+.save-note.ok { color: var(--green); }
+.save-note.err { color: var(--red2); }
+
+/* ---------- таблицы ---------- */
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th {
+  text-align: left; color: var(--muted); font-weight: 500;
+  padding: 8px 10px; border-bottom: 1px solid var(--line);
+}
+.table td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table tr:hover td { background: var(--bg3); }
+.current-row td { background: rgba(224, 32, 32, .08); }
+.ua { color: var(--muted); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- модальное окно ---------- */
+.modal-wrap {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, .7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; padding: 18px;
+}
+.modal {
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 16px;
+  padding: 24px; width: 100%; max-width: 520px; max-height: 90vh; overflow: auto;
+}
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .span2 { grid-column: span 1; }
+  .top { padding: 10px 14px; }
+  .main { padding: 10px 14px 60px; }
+}
